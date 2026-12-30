@@ -1,0 +1,8 @@
+# DSH 后台常驻会话（ACP）：使用 V4.1 Flash，并读取已保存的密钥
+- id: acp
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+
+- id: credentials
+  disabled: false

@@ -1,0 +1,10 @@
+Required Notice: Copyright (c) 2026 MACS. Original author: MACS. Source: MACS project.
+
+MACS 原作者与公开署名均为 MACS，出处为 MACS 项目。
+MACS 自有代码与内容采用 PolyForm Noncommercial License 1.0.0。
+分发 MACS 或其衍生作品时，请保留上方 Required Notice 行，并附带
+LICENSE.txt 中的许可原文或其网址。许可允许非商业用途及条款列出的
+其他用途。上方声明和该许可不改变第三方组件或品牌标识的权属及条款。
+完整许可见 https://polyformproject.org/licenses/noncommercial/1.0.0
+Third-party software and brand assets remain subject to their own terms.
+See THIRD-PARTY-NOTICES.txt and licenses/.

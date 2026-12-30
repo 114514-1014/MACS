@@ -1,0 +1,82 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
+const {plan,download,install}=require('./app/client-install');
+const tar=require('./app/client-tools/tar-8.2.3.cjs');
+const lock=require('./app/client-tools/dsh.json');
+const {locate,entries,versions}=require('./app/client-runtime');
+const tmp=fs.mkdtempSync(path.join(__dirname,'offline-installer-'));
+const src=path.join(tmp,'package'),data=path.join(tmp,'data'),base=path.join(data,'clients','dsh');
+const current=path.join(base,'current.json');
+const fake=new AbortController();
+const originalFetch=global.fetch,originalDeps=lock.deps;
+const count=()=>fs.readdirSync(base).filter(f=>f.startsWith('.staging-')).length;
+(async()=>{
+  assert.equal(plan('dsh').rows.length,390);
+  assert.equal(plan('mcode').rows.length,49);
+  for(const kind of ['codex','kimi']){
+    const {version,rows}=plan(kind);
+    assert.equal(version,versions[kind]);
+    assert.equal(rows.length,1);
+    assert.equal(new URL(rows[0].url).origin,kind==='codex'?'https://registry.npmjs.org':'https://cdn.kimi.com');
+    assert(rows[0].url.includes(version));
+    if(kind==='kimi')assert.match(rows[0].binary,/^[a-f0-9]{64}$/);
+    assert.equal(Buffer.from(rows[0].hash,kind==='codex'?'base64':'hex').length,kind==='codex'?64:32);
+  }
+  assert.throws(()=>plan('other'));
+  console.log('PASS release plans and supported providers');
+  fs.mkdirSync(path.join(src,'lib'),{recursive:true});
+  fs.writeFileSync(path.join(src,'package.json'),JSON.stringify({name:lock.name,version:versions.dsh}));
+  fs.writeFileSync(path.join(src,'lib','bin.js'),'// local installer fixture');
+  await tar.create({gzip:true,cwd:tmp,file:path.join(tmp,'client.tgz')},['package/package.json','package/lib/bin.js']);
+  const body=fs.readFileSync(path.join(tmp,'client.tgz'));
+  const hash=createHash('sha512').update(body).digest();
+  lock.deps=[[originalDeps[0][0],originalDeps[0][1],hash.toString('base64')]];
+  const cache=path.join(base,'.cache',hash.toString('hex')+'.tgz');
+  const check=async(kind,staging)=>{
+    assert.equal(kind,'dsh');
+    assert.equal(fs.readFileSync(path.join(staging,entries.dsh),'utf8'),'// local installer fixture');
+  };
+  const run=(verify=check,signal=fake.signal)=>install(data,'dsh',verify,()=>{},signal);
+  let calls=0;
+  const respond=async(url,opts)=>{
+    assert.equal(String(url),plan('dsh').rows[0].url);
+    assert.equal(opts.redirect,'manual');assert(!opts.headers.authorization);
+    calls++;return new Response(body);
+  };
+  global.fetch=respond;
+  await run();
+  const old=fs.readFileSync(current,'utf8'),prev=locate(data,'dsh','managed');
+  const unchanged=()=>{assert.equal(fs.readFileSync(current,'utf8'),old);assert(fs.existsSync(prev.entry));assert.equal(count(),0);};
+  unchanged();assert.equal(calls,1);assert(!fs.existsSync(cache));
+  console.log('PASS verified install and removal of temporary downloads');
+  global.fetch=async()=>new Response('incomplete download');
+  await assert.rejects(run(),e=>e.clientCode==='integrity');
+  unchanged();assert(!fs.existsSync(cache));
+  console.log('PASS checksum mismatch preserves previous installation');
+  const cancel=new AbortController();
+  global.fetch=async()=>{cancel.abort();throw cancel.signal.reason;};
+  await assert.rejects(run(check,cancel.signal),e=>e.name==='AbortError');
+  unchanged();
+  console.log('PASS cancellation cleans staging and keeps original client');
+  fs.writeFileSync(cache,'stale data');
+  global.fetch=respond;
+  await assert.rejects(run(async()=>{throw Error('check failed');}),/check failed/);
+  unchanged();assert.equal(calls,2);assert.deepEqual(fs.readFileSync(cache),body);
+  global.fetch=async()=>{throw Error('retry must work without network');};
+  await run();assert.equal(calls,2);assert(!fs.existsSync(cache));assert.equal(count(),0);
+  assert.notEqual(fs.readFileSync(current,'utf8'),old);
+  assert(fs.existsSync(prev.entry));
+  console.log('PASS corrupted cache replaced, failed local check kept previous client, verified cache reused offline');
+  global.fetch=async()=>new Response(null,{status:302,headers:{location:'https://example.invalid/'}}); 
+  await assert.rejects(download(plan('mcode').rows.at(-1),path.join(tmp,'native.tgz'),fake.signal,()=>{}),e=>e.clientCode==='source');
+  global.fetch=async()=>new Response(body,{headers:{'content-length':String(220*1024*1024+1)}});
+  await assert.rejects(download(plan('dsh').rows[0],path.join(tmp,'large.tgz'),fake.signal,()=>{}),e=>e.clientCode==='size');
+  console.log('PASS refused unlisted source and over-limit package');
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>{
+  global.fetch=originalFetch;
+  lock.deps=originalDeps;
+  const checkDir=fs.realpathSync.native(tmp);
+  if(path.dirname(checkDir)===fs.realpathSync.native(__dirname) && /^offline-installer-[A-Za-z0-9]{6}$/.test(path.basename(checkDir)))
+    fs.rmSync(checkDir,{recursive:true,force:true});
+});

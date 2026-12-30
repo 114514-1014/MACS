@@ -1,0 +1,115 @@
+{
+  "clientMode": "on-demand",
+  "port": 8787,
+  "weights": {
+    "capability": 0.4,
+    "vote": 0.3,
+    "performance": 0.3
+  },
+  "limits": {
+    "maxDiscussRounds": 1,
+    "selfTimeoutSec": 120,
+    "codexTimeoutSec": 300,
+    "maxRework": 1,
+    "historyLimit": 40,
+    "historyCharLimit": 400,
+    "presenceWindowSec": 600,
+    "mcodeTimeoutSec": 300
+  },
+  "members": [
+    {
+      "id": "GPT",
+      "kind": "codex",
+      "caps": {
+        "规划": 5,
+        "编码": 5,
+        "调试": 5,
+        "文档": 5,
+        "审查": 5
+      },
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "models": [
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.3-astra",
+        "gpt-6-sol",
+        "gpt-6-astra",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra"
+      ]
+    },
+    {
+      "id": "DSH",
+      "kind": "dsh",
+      "effort": "off",
+      "contextK": 128,
+      "value": 10,
+      "caps": {
+        "规划": 5,
+        "编码": 5,
+        "调试": 5,
+        "文档": 5,
+        "审查": 5
+      },
+      "model": "[\"deepseek-official\",\"deepseek-flash\"]"
+    },
+    {
+      "id": "MiniMax",
+      "kind": "mcode",
+      "models": [
+        "custom_provider:minimax-2/MiniMax-M4",
+        "custom_provider:minimax-2/MiniMax-M3.1-Flash"
+      ],
+      "contextK": 1024,
+      "value": 8,
+      "caps": {
+        "规划": 5,
+        "编码": 5,
+        "调试": 5,
+        "文档": 5,
+        "审查": 5
+      },
+      "model": "custom_provider:minimax-2/MiniMax-M3.1-Flash",
+      "effort": "low"
+    },
+    {
+      "id": "Kimi",
+      "kind": "kimi",
+      "caps": {
+        "规划": 5,
+        "编码": 5,
+        "调试": 5,
+        "文档": 5,
+        "审查": 5
+      },
+      "model": "kimi-k3.2-flash",
+      "effort": "low"
+    }
+  ],
+  "projectTypes": {
+    "通用": {
+      "规划": 1,
+      "编码": 1,
+      "调试": 1,
+      "文档": 1,
+      "审查": 1
+    },
+    "写代码": {
+      "规划": 1,
+      "编码": 3,
+      "调试": 2,
+      "文档": 1,
+      "审查": 2
+    },
+    "写文档": {
+      "规划": 2,
+      "编码": 0,
+      "调试": 0,
+      "文档": 3,
+      "审查": 1
+    }
+  }
+}

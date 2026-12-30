@@ -1,0 +1,128 @@
+/* Local modeling shares MACS theme tokens and native controls. */
+.personaInfo:has(.mtProfile) { display:flex; flex-direction:column; }
+.personaInfo:has(.mtProfile)>* { flex:none; }
+.mtProfile { margin-top:auto; padding:28px 0 7px; min-width:0; }
+.mtProfile:empty { display:none; }
+.mtBioTitle { display:flex; flex-wrap:wrap; align-items:baseline; gap:7px 15px; padding-top:17px; border-top:1px solid var(--line); }
+.mtBioTitle h3 { margin:0; font-size:13px; font-weight:600; }
+.mtBioTitle span { margin-left:auto; font-size:11.5px; color:var(--text-dim); overflow-wrap:anywhere; }
+.mtProfile p { margin:9px 0 16px; font-size:12.5px; line-height:1.8; color:var(--sub); overflow-wrap:anywhere; }
+.mtProfile dl { display:grid; grid-template-columns:1.12fr 1fr 1fr; gap:12px; margin:0; }
+.mtProfile dt { color:var(--text-dim); font-size:11px; }
+.mtProfile dd { margin:4px 0 0; font-size:12px; line-height:1.65; overflow-wrap:anywhere; }
+.mtProfile dd small { display:block; font-size:11px; color:var(--text-dim); }
+#groupTools { border-top:1px solid var(--line); margin:10px 0; padding-top:8px; }
+#groupTools.mtToolOnly { margin-top:0; padding-top:0; border-top:0; }
+#groupTools.mtToolOnly .mtToolsHead strong { color:var(--text-dim); font-size:11px; }
+.mtToolsHead,.mtGroupRun { display:flex;align-items:center; }
+.mtToolsHead { padding:0 1px 0 7px; justify-content:space-between; }
+.mtToolsHead strong { font-size:12px; color:var(--sub); font-weight:500; }
+#groupTools .iconOnly { width:auto; min-width:26px; padding-inline:6px; min-height:25px; height:25px; gap:4px; font-size:11px; }
+.mtToolsHead .glyph { width:13px; height:13px; }
+#groupToolRun { width:100%; padding:6px 7px; color:var(--fg); min-height:32px; font-size:12px; }
+#groupToolRun small { font-size:11px; color:var(--text-dim); margin-left:auto; text-align:right; }
+#groupToolRun .glyph { color:var(--sub); width:16px; height:16px; }
+#app.inSettings #toolRequest { display:none; }
+#toolRequest { flex:none; margin:0 var(--gutter) 10px; border:1px solid var(--line); padding:12px 14px; background:var(--block); border-radius:13px; max-height:min(34vh,320px); overflow:auto; overflow-wrap:anywhere; }
+.mtRequestLine,.mtRequestText,.mtRequestDetail,.mtDecision { display:flex;align-items:center;gap:10px; }
+.mtRequestLine { flex-wrap:wrap; color:var(--sub); }
+.mtRequestText { align-items:flex-start; flex:1 1 135px; gap:2px; flex-direction:column; font-size:12px; min-width:0; }
+.mtRequestText strong { font-weight:550; font-size:13px; color:var(--fg); }
+.mtRequestDetail { display:block; margin:6px 0 0 25px; font-size:11.5px; color:var(--text-dim); }
+.mtDecision { margin-left:auto; gap:7px; }
+.mtSourceReview summary { margin-top:4px; cursor:pointer; color:var(--sub); width:fit-content; }
+.mtSourceReview pre { white-space:pre-wrap; overflow-wrap:anywhere; font:11.5px/1.6 Consolas,monospace; padding:10px; background:var(--soft); color:var(--fg); border-radius:6px; margin:7px 0 0; }
+.mtToolTitle,.mtToolTitle>div { min-width:0; }
+.mtToolTitle { display:flex;align-items:center;gap:14px; margin-top:28px; }
+.mtToolTitle>.glyph { width:34px; height:34px; stroke-width:1.2; color:var(--sub); }
+.mtToolTitle h2 { font-size:16px; letter-spacing:0; margin:0; font-weight:600; }
+.mtToolTitle p { color:var(--pref-dim); font-size:12.5px; margin:3px 0 0; }
+.mtToolTitle .prefAction { margin-left:auto; flex:none; }
+.mtPath .prefHelp { overflow-wrap:anywhere; }
+.mtAbout { border-top:1px solid var(--pref-line); padding-top:12px; }
+.mtAbout p { color:var(--pref-dim); margin:0 0 7px; font-size:13px; line-height:1.75; }
+.macsToolDialog { color:var(--fg); background:var(--sidebar-bg); border:1px solid var(--line); border-radius:16px; padding:0; margin:auto; width:min(528px,93vw); max-width:95vw; max-height:91vh; overflow:auto; font-size:13px; box-shadow:0 20px 65px #0003; }
+.macsToolDialog::backdrop { background:#0007; }
+.macsToolDialog.mtCreate { width:min(440px,93vw); }
+.mtHead,.mtFoot,.mtInline,.mtSectionTitle,.mtCheck,.mtPermission { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.mtHead { align-items:flex-start; padding:20px 21px 14px; }
+.mtHead h2 { font-size:17px; margin:0; font-weight:600; }
+.mtHead .iconOnly { margin:-2px -5px 0 0; }
+.mtHint,.mtCheck small,.mtFeedback small,.mtDiagram small { display:block; font-size:12px; line-height:1.65; color:var(--text-dim); margin:3px 0 0; }
+.mtHead .mtHint { overflow-wrap:anywhere; }
+.mtBody { padding:0 21px 17px; }
+.mtFoot { border-top:1px solid var(--line); padding:14px 21px; justify-content:flex-end; gap:8px; position:sticky; bottom:0; background:var(--sidebar-bg); }
+.mtFoot .mtHint { margin:0 auto 0 0; }
+.mtButton,.mtTextButton,.mtTab,.mtMeshBtn { color:var(--fg); background:transparent; border:0; display:inline-flex; align-items:center; justify-content:center; font:inherit; cursor:pointer; border-radius:7px; }
+.mtButton { border:1px solid var(--line); min-height:31px; font-size:12.5px; padding:4px 13px; gap:6px; white-space:nowrap; }
+.mtButton.ghost { border-color:transparent; color:var(--sub); }
+.mtButton.main { border:1px solid transparent; background:var(--send); color:var(--send-ink); font-weight:500; }
+.mtButton:hover:not(.main,:disabled),.mtTextButton:hover,.mtTab:hover,.mtMeshBtn:hover,.mtMembers .mtCheck:hover { background:var(--soft); }
+.mtButton:disabled { opacity:.45; cursor:default; }
+.mtButton.main:hover:not(:disabled) { opacity:.86; }
+.mtTextButton { font-size:11.5px; color:var(--text-dim); padding:3px 7px; margin-right:-6px; }
+.macsToolDialog :is(input:not([type=checkbox]),select,textarea) { color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:7px; min-width:0; min-height:33px; font:inherit; font-size:13px; padding:6px 9px; accent-color:var(--accent); }
+.macsToolDialog :is(input:not([type=checkbox]),textarea) { width:100%; }
+.macsToolDialog :is(input:not([type=checkbox]),select,textarea):focus { outline:1px solid var(--text-dim); outline-offset:-1px; }
+.macsToolDialog textarea { resize:vertical; height:146px; line-height:1.6; max-height:50vh; }
+.macsToolDialog select { padding-right:6px; cursor:pointer; }
+.mtSectionTitle { font-size:12px; font-weight:550; margin:16px 0 7px; }
+.mtMembers,.mtBlock { border-radius:10px; border:1px solid var(--line); background:var(--block); overflow:hidden; }
+.mtCheck { padding:10px 12px; cursor:pointer; font-size:12.5px; }
+.mtCheck img { width:23px; height:23px; object-fit:cover; object-position:center top; border-radius:6px; }
+.mtCheck span { min-width:0; }
+.mtCheck .glyph { width:20px; height:20px; color:var(--sub); }
+.mtCheck input { margin:0 0 0 auto; accent-color:var(--pref-on,var(--accent)); width:15px; height:15px; cursor:pointer; flex:none; }
+.mtCheck small { margin:1px 0 0; font-size:11.5px; }
+.mtMembers .mtCheck+.mtCheck { border-top:1px solid var(--line); }
+.mtBlock .mtInline { margin:0 12px; padding:9px 0; border-top:1px solid var(--line); font-size:12px; }
+.mtBody>.mtCheck { padding:15px 0 0; }
+.mtField { display:flex; flex-direction:column; gap:5px; flex:1; min-width:0; font-size:12px; color:var(--sub); }
+.mtField+.mtField:not(.mtNumbers *) { margin-top:13px; }
+.mtError { padding:0 21px 13px; font-size:12px; line-height:1.7; overflow-wrap:anywhere; color:#a44330; }
+:root[data-tone=dark] .mtError { color:#f2ad9a; }
+.mtTabs { display:flex; gap:17px; margin-bottom:15px; border-bottom:1px solid var(--line); }
+.mtTab { color:var(--text-dim); font-size:12.5px; padding:5px 1px 10px; margin-bottom:-1px; border-bottom:2px solid transparent; border-radius:0; }
+.mtTab[aria-pressed=true] { color:var(--fg); border-color:var(--fg); }
+.mtTab:hover { color:var(--fg); background:transparent; }
+.mtVisual { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:17px; margin-top:14px; }
+.mtDiagram { color:var(--sub); border-radius:9px; border:1px solid var(--line); background:var(--block); display:flex; align-items:center; justify-content:center; flex-direction:column; padding:6px 0 9px; }
+.mtDiagram canvas { width:100%; height:auto; max-width:232px; }
+.mtDiagram small { font-size:11.5px; font-variant-numeric:tabular-nums; }
+.mtNumbers { display:grid; grid-template-columns:1fr 1fr; gap:9px; min-width:0; align-content:center; }
+.mtNumbers .mtField { font-size:11.5px; gap:4px; }
+.mtNumbers .mtField:last-child:nth-child(odd) { grid-column:1/-1; }
+.mtName { margin:15px 0 8px; }
+#mtCode { height:216px; font:12px/1.6 Consolas,monospace; }
+.mtFeedback,.mtPermission { padding:10px 12px; border-radius:9px; background:var(--soft); color:var(--sub); font-size:12px; line-height:1.65; margin:1px 0 13px; overflow-wrap:anywhere; }
+.mtFeedback { max-height:122px; overflow:auto; }
+.mtFeedback p { white-space:pre-wrap; margin:2px 0; }
+.mtPermission { margin:12px 0 0; }
+.mtPermission .mtButton { background:var(--surface); }
+.mtRequestLine .mtButton { min-height:28px; padding:4px 10px; font-size:12px; }
+#fileBody .mtMesh { position:absolute; inset:0; display:flex; flex-direction:column; color:var(--sub); background:var(--block); }
+.mtMeshTools { display:flex; align-items:center; gap:3px; padding:10px 11px 0; font-size:12px; }
+.mtMeshTools>span { margin-right:auto; font-variant-numeric:tabular-nums; }
+.mtMeshBtn { min-width:24px; height:24px; padding:1px 6px; }
+.mtMeshBtn:nth-child(-n+3) { font-size:16px; }
+.mtMesh canvas { width:100%; flex:1; min-height:0; touch-action:none; cursor:grab; }
+.mtMesh canvas:active { cursor:grabbing; }
+.mtMesh canvas:focus-visible { outline:1px solid var(--line); outline-offset:-4px; border-radius:10px; }
+.mtMesh small { flex:none; font-size:11px; color:var(--text-dim); padding:5px 8px 13px; text-align:center; }
+@media (max-width:520px) {
+  .mtHead,.mtFoot,.mtBody { padding-inline:15px; }
+  .mtVisual { grid-template-columns:1fr; gap:8px; }
+  .mtDiagram canvas { width:140px; }
+  .mtNumbers { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .mtNumbers .mtField:last-child:nth-child(odd) { grid-column:auto; }
+  .mtFoot { flex-wrap:wrap; }
+  .mtTabs { gap:13px; }
+  .mtRequestDetail { margin-left:0; }
+  .mtProfile dl { grid-template-columns:1fr 1fr; }
+}
+@media (max-height:650px) {
+  .mtProfile { padding-top:17px; }
+  .mtBioTitle { padding-top:10px; }
+  .mtProfile p { margin:5px 0 10px; }
+  #groupTools { margin-block:6px; padding-top:5px; }
+}

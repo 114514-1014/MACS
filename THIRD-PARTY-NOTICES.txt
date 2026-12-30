@@ -1,0 +1,63 @@
+MACS 1.0.0
+Third-party notices / 第三方说明
+
+The MACS license covers the original work of the MACS project. The following
+components, programs and marks have separate owners and terms.
+
+Runtime components in the Windows x64 package
+  Node.js 24.21.0 (node/node.exe)
+    https://nodejs.org/dist/v24.21.0/
+    Copyright and license notices, including bundled code, are reproduced
+    in licenses/node-LICENSE.txt.
+
+  Microsoft Edge WebView2 SDK 1.0.2535.41
+    https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2535.41
+    Microsoft.Web.WebView2.Core.dll, Microsoft.Web.WebView2.WinForms.dll
+    and WebView2Loader.dll
+    See licenses/WebView2-LICENSE.txt and licenses/WebView2-NOTICE.txt.
+    The Evergreen Runtime is a separate system dependency.
+
+Code included in both archives
+  tar 8.2.3 (app/client-tools/tar-8.2.3.cjs)
+    https://www.npmjs.com/package/tar/v/8.2.3
+    Blue Oak Model License 1.0.0, see app/client-tools/tar-LICENSE.md.
+
+Service identifiers / 服务标识
+  These files use public website icons and are included only to
+  identify the services. Each brand and icon belongs to its respective
+  owner. No affiliation, endorsement or additional trademark rights are
+  implied. MACS does not license these assets under PolyForm.
+
+  OpenAI / ChatGPT app/public/avatars/gpt.png
+    https://openai.com/apple-icon.png
+  DeepSeek        app/public/avatars/dsh.png
+    https://www.deepseek.com/favicon.ico
+  MiniMax         app/public/avatars/minimax.png
+    https://mintcdn.com/minimax-cac98058/XYzsL2L2ynonu2Q_/logo/light.svg
+    https://www.minimax.io/favicon.ico
+  Kimi            app/public/avatars/kimi.png
+    https://www.kimi.com/pwa-512.png
+
+  DeepSeek is padded on white. Kimi uses the official high-resolution
+  letter and dot on the solid black background of the site favicon.
+  MiniMax uses the original waveform path and gradient colors from the
+  developer documentation logo, rendered in the site icon's white-on-color
+  layout at 512 by 512 pixels.
+
+  四家官网图标仅用于识别相应服务，权利归各自权利人所有。
+  使用这些标识不表示合作或背书，MACS 的非商业许可不覆盖这些标识。
+
+Separate programs and services
+  Codex CLI (@openai/codex), DeepSeek Harness (@deepseek-ai/dsh),
+  MiniMax Code (@minimax-ai/code) and Kimi Code CLI can be connected
+  locally or downloaded on request. Kimi may also require a separate
+  copy of MinGit from Git for Windows. Download locations, versions
+  and checksums are defined in app/client-install.js, app/client-runtime.js
+  and the manifests in app/client-tools/. The vendor programs, MinGit,
+  OpenSCAD and the WebView2 Runtime are obtained separately. Their own
+  licenses and terms apply. Paid API access is not included.
+  https://github.com/openai/codex
+  https://www.npmjs.com/package/@deepseek-ai/dsh
+  https://www.npmjs.com/package/@minimax-ai/code
+  https://www.kimi.com/code/
+  https://github.com/git-for-windows/git
